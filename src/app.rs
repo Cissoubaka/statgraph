@@ -1494,7 +1494,9 @@ impl App {
         let gb1 = at(627.0 + dx, 27.0, 177.0, 243.0);
         let gb4 = at(627.0 + dx, 276.0, 176.0, 100.0);
         let gb2 = at(627.0 + dx, 382.0 + dy, 176.0, 252.0);
-        let track_r = at(0.0, 636.0 + dy, 286.0, 47.0);
+        // The scale slider spans the whole width (the right-hand boxes end above it), so a
+        // given scale is easy to pick; it was 286 px wide in the original.
+        let track_r = at(0.0, 636.0 + dy, full.width(), 47.0);
         let status_r = at(0.0, 687.0 + dy, full.width(), 22.0);
         let canvas = Rect::from_min_max(o + egui::vec2(0.0, 24.0), Pos2::new(full.right(), status_r.top()));
         self.print_rect = Rect::from_min_max(canvas.min, Pos2::new(gb1.left() - 2.0, track_r.top()));
@@ -2520,4 +2522,7 @@ fn modal_window(ctx: &egui::Context, title: &str, add: impl FnOnce(&mut egui::Ui
             ui.set_min_width(220.0);
             add(ui);
         });
+    // A click on the shade brings the shade to the top of the Foreground layers, over the box:
+    // the box would then stay visible but take no clicks, and the whole app would look frozen.
+    ctx.move_to_top(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("modal_box")));
 }
