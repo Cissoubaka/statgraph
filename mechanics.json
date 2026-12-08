@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "max actions",
+   "group": "bilan",
+   "value": 10,
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] (compteurPT < 10)"
+  },
+  {
+   "name": "max complementary drawings",
+   "group": "tracés",
+   "value": 100,
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] (compteurTC < 100)"
+  },
+  {
+   "name": "scale divisor",
+   "group": "drawing",
+   "value": 3000,
+   "unit": "TrackBar1^1.5 / x px per N",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "scale exponent",
+   "group": "drawing",
+   "value": 1.5,
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "echelle slider max",
+   "group": "drawing",
+   "value": 45,
+   "source": "Form1::InitializeComponent [0x06000056 @ 0x31767c] TrackBar2.Maximum"
+  },
+  {
+   "name": "echelle slider default",
+   "group": "drawing",
+   "value": 40,
+   "source": "Form1::InitializeComponent [0x06000056 @ 0x31767c] TrackBar2.Value"
+  },
+  {
+   "name": "TrackBar1 default",
+   "group": "drawing",
+   "value": 10000,
+   "source": "Form1::InitializeComponent [0x06000056 @ 0x31767c] TrackBar1.Value"
+  },
+  {
+   "name": "action vector pen width",
+   "group": "drawing",
+   "value": 3,
+   "unit": "px",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10] new Pen(Brown, 3)"
+  },
+  {
+   "name": "arrow head length",
+   "group": "drawing",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "arrow head half angle",
+   "group": "drawing",
+   "value": 45,
+   "unit": "deg",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10] 0.7853981633974483"
+  },
+  {
+   "name": "action cross half size",
+   "group": "drawing",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "selected cross half size",
+   "group": "drawing",
+   "value": 7,
+   "unit": "px",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "image zoom step",
+   "group": "image",
+   "value": 20,
+   "unit": "zoom = 1 + ValZoom/x",
+   "source": "Form1::majgraph [0x060000cd @ 0x31ab10]"
+  },
+  {
+   "name": "image scroll centre",
+   "group": "image",
+   "value": 500,
+   "source": "Form8::InitializeComponent / ReCalcTrace [0x0600019b @ 0x33e644] (500..1000)"
+  },
+  {
+   "name": "pick tolerance",
+   "group": "controls",
+   "value": 4,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc]"
+  },
+  {
+   "name": "vertical line threshold",
+   "group": "controls",
+   "value": 5,
+   "unit": "px",
+   "source": "Form1::Form1_MouseDown [0x060000d3 @ 0x3265b0]"
+  },
+  {
+   "name": "parallel line offset",
+   "group": "tracés",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] Etat8"
+  },
+  {
+   "name": "cone line length",
+   "group": "tracés",
+   "value": 1000,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] Etat19"
+  },
+  {
+   "name": "default new vector module",
+   "group": "tracés",
+   "value": 10,
+   "unit": "N",
+   "source": "Form1::Button6_Click [0x060000e3 @ 0x32e988]"
+  },
+  {
+   "name": "solvable unknown count",
+   "group": "bilan",
+   "value": 3,
+   "source": "Form4::ouverture [0x06000162 @ 0x33c6b8]"
+  },
+  {
+   "name": "status refresh interval",
+   "group": "bilan",
+   "value": 600,
+   "unit": "ms",
+   "source": "Form1::InitializeComponent [0x06000056 @ 0x31767c] Timer1.Interval"
+  },
+  {
+   "name": "good precision threshold",
+   "group": "résolution",
+   "value": 5,
+   "unit": "%",
+   "source": "Form1::CorrectionAuto [0x060000f3 @ 0x331604]"
+  },
+  {
+   "name": "coarse precision threshold",
+   "group": "résolution",
+   "value": 20,
+   "unit": "%",
+   "source": "Form1::CorrectionAuto [0x060000f3 @ 0x331604]"
+  },
+  {
+   "name": "compare placement tolerance",
+   "group": "prof",
+   "value": 6,
+   "unit": "px",
+   "source": "Form1::comparaison [0x060000f1 @ 0x330c74]"
+  },
+  {
+   "name": "exercise placement tolerance",
+   "group": "prof",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::exoverifpos [0x06000109 @ 0x337d68]"
+  },
+  {
+   "name": "exercise click count check",
+   "group": "prof",
+   "value": 3,
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] (cptclicexo == 3)"
+  },
+  {
+   "name": "exercise direction tolerance",
+   "group": "prof",
+   "value": 0.1,
+   "source": "Form2::Button3_Click [0x06000147 @ 0x33ab50]"
+  },
+  {
+   "name": "default teacher password",
+   "group": "prof",
+   "value": "CORRECTION",
+   "source": "My.MySettings::get_mdp [0x060001a6 @ 0x315d10] default attribute"
+  },
+  {
+   "name": "torsor text layout",
+   "group": "résolution",
+   "value": "approximate",
+   "estimated": true
+  },
+  {
+   "name": "print page layout",
+   "group": "fichier",
+   "value": "drawing + title STATGRAPH le <date>, Arial 12 bold italic at x=10 under the image",
+   "source": "Form1::PrintDocument1_PrintPage [0x060000f8 @ 0x334df4]"
+  },
+  {
+   "name": "copy vector offset",
+   "group": "tracés",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick [0x060000d1 @ 0x31f8cc] Etat11"
+  },
+  {
+   "name": "native entry stub",
+   "group": "program",
+   "value": "entry @ 0x74d6be calls _CorExeMain (all logic is .NET IL)",
+   "source": "native_function_pseudocode 0x74d6be"
+  }
+ ]
+}
