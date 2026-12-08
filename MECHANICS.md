@@ -112,5 +112,5 @@ sha256 41e93324…0747).
 ## Cursor magnifier — `Form1::Button12_Click`, `ZoomDuCurseurToolStripMenuItem_Click`, `Form1_FormClosing`
 - Starts LoupeCurseur.exe from StatGraph's own folder (Application.StartupPath); the copy it
   started is killed when StatGraph closes. The original wrote the exe from its resources first and
-  deleted it on close; this build uses the LoupeCurseur.exe placed beside it and never deletes it.
-  If it is missing, a message is shown and the built-in zoom window opens instead.
+  deleted it on close; this build uses the LoupeCurseur placed beside it (LoupeCurseur.exe on
+  Windows, LoupeCurseur on Linux) and never deletes it. If it is missing, only a message is shown.

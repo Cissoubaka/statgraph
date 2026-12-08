@@ -162,7 +162,6 @@ pub struct App {
     cone_angle: f64,
     color_for: Option<usize>,
     report: Option<(String, String)>,
-    loupe: bool,
     help: bool,
     password: String,
     mouse: P,
@@ -305,7 +304,6 @@ impl App {
             cone_angle: 0.0,
             color_for: None,
             report: None,
-            loupe: false,
             help: false,
             password,
             mouse: P::default(),
@@ -1308,38 +1306,36 @@ impl App {
         self.form8 = Some(Form8 { memo_h: self.view.hscroll, memo_v: self.view.vscroll, vz2: 0, snap: self.st.clone() });
     }
 
-    /// Button12_Click / ZoomDuCurseur: start LoupeCurseur.exe, found beside StatGraph
-    /// (Application.StartupPath in the original), or in the current folder.
+    /// Button12_Click / ZoomDuCurseur: start LoupeCurseur (LoupeCurseur.exe on Windows), found
+    /// beside StatGraph (Application.StartupPath in the original), or in the current folder.
     fn launch_loupe(&mut self) {
         if let Some(c) = &mut self.loupe_proc {
             if matches!(c.try_wait(), Ok(None)) {
                 return; // already running
             }
         }
-        let mut places = Vec::new();
+        let name = format!("LoupeCurseur{}", std::env::consts::EXE_SUFFIX);
+        let mut dirs = Vec::new();
         if let Ok(exe) = std::env::current_exe() {
             if let Some(d) = exe.parent() {
-                places.push(d.join("LoupeCurseur.exe"));
+                dirs.push(d.to_path_buf());
             }
         }
         if let Ok(d) = std::env::current_dir() {
-            places.push(d.join("LoupeCurseur.exe"));
+            dirs.push(d);
         }
-        match places.iter().find(|p| p.is_file()) {
+        match dirs.iter().map(|d| d.join(&name)).find(|p| p.is_file()) {
             Some(p) => {
-                let mut cmd = std::process::Command::new(p);
+                let mut cmd = std::process::Command::new(&p);
                 if let Some(d) = p.parent() {
                     cmd.current_dir(d);
                 }
                 match cmd.spawn() {
                     Ok(child) => self.loupe_proc = Some(child),
-                    Err(_) => self.msg("Impossible de lancer LoupeCurseur.exe."),
+                    Err(_) => self.msg(&format!("Impossible de lancer {name}.")),
                 }
             }
-            None => {
-                self.msg("LoupeCurseur.exe est introuvable : placez-le dans le même dossier que StatGraph. La loupe intégrée est ouverte à la place.");
-                self.loupe = true;
-            }
+            None => self.msg(&format!("{name} est introuvable : placez-le dans le même dossier que StatGraph.")),
         }
     }
 
@@ -2366,29 +2362,6 @@ impl App {
             if !open || done {
                 self.color_for = None;
             }
-        }
-
-        // Loupe (zoom du curseur)
-        if self.loupe {
-            let mut open = true;
-            egui::Window::new("Zoom du curseur")
-                .id(egui::Id::new("loupe"))
-                .open(&mut open)
-                .collapsible(false)
-                .resizable(false)
-                .default_pos(Pos2::new(380.0, 60.0))
-                .show(ctx, |ui| {
-                    let (r, _) = ui.allocate_exact_size(Vec2::new(200.0, 200.0), egui::Sense::hover());
-                    let tf = Tf { origin: r.center(), center: Pos2::new(self.mouse.x as f32, self.mouse.y as f32), k: 3.0 };
-                    let extra = SceneExtras { accro: self.accro, accro2: self.accro2 };
-                    ui_draw::draw_scene(ui.painter(), &tf, r, &self.st, &self.view, self.img.as_ref().map(|i| (&i.tex, i.size)), &extra, &font);
-                    let c = r.center();
-                    ui.painter().line_segment([c - Vec2::new(6.0, 0.0), c + Vec2::new(6.0, 0.0)], Stroke::new(1.0, Color32::from_rgb(0, 160, 0)));
-                    ui.painter().line_segment([c - Vec2::new(0.0, 6.0), c + Vec2::new(0.0, 6.0)], Stroke::new(1.0, Color32::from_rgb(0, 160, 0)));
-                    ui.painter().rect_stroke(r, 0.0, Stroke::new(1.0, Color32::GRAY), egui::StrokeKind::Inside);
-                });
-            self.loupe = open;
-            ctx.request_repaint();
         }
 
         // Aide
