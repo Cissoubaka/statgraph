@@ -8,6 +8,7 @@ use std::path::PathBuf;
 const W0: f32 = 816.0;
 const H0: f32 = 709.0;
 const GRAY: Color32 = Color32::from_rgb(240, 240, 240);
+const REPO_URL: &str = "https://github.com/Cissoubaka/statgraph";
 
 /// Status texts (Form1::.ctor Etat0..Etat20).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -163,6 +164,7 @@ pub struct App {
     color_for: Option<usize>,
     report: Option<(String, String)>,
     help: bool,
+    about: bool,
     password: String,
     mouse: P,
     pressed_on_canvas: bool,
@@ -305,6 +307,7 @@ impl App {
             color_for: None,
             report: None,
             help: false,
+            about: false,
             password,
             mouse: P::default(),
             pressed_on_canvas: false,
@@ -1995,6 +1998,9 @@ impl App {
             if ui.button("?").clicked() {
                 self.help = true;
             }
+            if ui.button("À propos").clicked() {
+                self.about = true;
+            }
         });
     }
 
@@ -2394,6 +2400,35 @@ impl App {
                     ui.label("mettre en mémoire un corrigé, comparer et corriger le bilan.");
                 });
             self.help = open;
+        }
+
+        // À propos
+        if self.about {
+            let mut open = true;
+            let mut close = false;
+            egui::Window::new("À propos de StatGraph")
+                .id(egui::Id::new("a_propos"))
+                .open(&mut open)
+                .collapsible(false)
+                .resizable(false)
+                .default_width(300.0)
+                .default_pos(center - Vec2::new(150.0, 70.0))
+                .show(ctx, |ui| {
+                    ui.vertical_centered(|ui| {
+                        ui.heading("StatGraph");
+                        ui.add_space(4.0);
+                        ui.label(format!("Version : {}", env!("CARGO_PKG_VERSION")));
+                        ui.label(format!("Date de la version : {}", env!("STATGRAPH_DATE")));
+                        ui.add_space(6.0);
+                        ui.label("Dépôt GitHub :");
+                        ui.hyperlink(REPO_URL);
+                        ui.add_space(8.0);
+                        if ui.button("Fermer").clicked() {
+                            close = true;
+                        }
+                    });
+                });
+            self.about = open && !close;
         }
 
         // Dialog1 — changer le mot de passe
